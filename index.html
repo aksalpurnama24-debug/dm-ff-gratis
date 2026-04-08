@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF Event UI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Black', Gadget, sans-serif;
+        }
+
+        body {
+            background-color: #070b10;
+            background-image:
+                radial-gradient(circle at top left, rgba(255, 157, 0, 0.18), transparent 18%),
+                radial-gradient(circle at top right, rgba(255, 46, 0, 0.13), transparent 16%),
+                radial-gradient(circle at center, rgba(255, 255, 255, 0.04), transparent 35%),
+                linear-gradient(180deg, #0a0c0f 0%, #121619 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .ff-container {
+            position: relative;
+            width: 420px;
+            padding: 3px;
+            background: linear-gradient(135deg, #ff9d00 0%, #fbff00 100%);
+            clip-path: polygon(10% 0, 100% 0, 100% 85%, 90% 100%, 0 100%, 0 15%);
+            box-shadow: 0 0 50px rgba(255, 157, 0, 0.25);
+        }
+
+        .ff-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top, rgba(255, 255, 255, 0.15), transparent 38%);
+            pointer-events: none;
+        }
+
+        .ff-inner {
+            position: relative;
+            background: #13181e;
+            clip-path: polygon(10% 0, 100% 0, 100% 85%, 90% 100%, 0 100%, 0 15%);
+            padding: 30px 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Badge Event */
+        .event-badge {
+            background: linear-gradient(135deg, #ff3d3d, #f02929);
+            color: white;
+            padding: 7px 18px;
+            font-size: 10px;
+            transform: skew(-15deg);
+            margin-bottom: 12px;
+            border: 1px solid rgba(255,255,255,0.2);
+            letter-spacing: 1px;
+        }
+
+        .ff-logo {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .ff-logo h1 {
+            font-size: 1.6rem;
+            letter-spacing: 3px;
+            color: #ffd500;
+            text-transform: uppercase;
+            text-shadow: 0 0 12px rgba(255, 205, 0, 0.8);
+        }
+
+        .ff-logo p {
+            margin-top: 5px;
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: #b8c2c8;
+        }
+
+        .free-note {
+            width: 100%;
+            background: rgba(255, 90, 0, 0.12);
+            border: 1px solid rgba(255, 157, 0, 0.35);
+            color: #ffd500;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        /* Box Keterangan Diamond */
+        .diamond-promo {
+            background: rgba(0, 0, 0, 0.45);
+            border-left: 4px solid #ff9d00;
+            padding: 18px 16px;
+            width: 100%;
+            margin-bottom: 22px;
+            text-align: center;
+            box-shadow: inset 0 0 24px rgba(255, 157, 0, 0.1);
+        }
+
+        .diamond-amount {
+            color: #ffd500;
+            font-size: 2rem;
+            text-shadow: 0 0 18px rgba(255, 213, 0, 0.55);
+            display: block;
+            margin: 5px 0;
+        }
+
+        .diamond-label {
+            font-size: 12px;
+            color: #dfe3e7;
+            letter-spacing: 2px;
+        }
+
+        .ff-header {
+            background: linear-gradient(135deg, #ffb733 0%, #ff4800 100%);
+            width: 110%;
+            transform: skew(-15deg);
+            margin-bottom: 18px;
+            padding: 10px 0;
+            text-align: center;
+            box-shadow: 0 0 18px rgba(255, 133, 0, 0.25);
+        }
+
+        .ff-header h2 {
+            transform: skew(15deg);
+            color: #111;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .input-wrapper {
+            width: 100%;
+            margin-bottom: 18px;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 157, 0, 0.2);
+            color: #ffd500;
+            text-align: center;
+            outline: none;
+            letter-spacing: 1px;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #ff9d00;
+            box-shadow: 0 0 12px rgba(255, 157, 0, 0.35);
+        }
+
+        .ff-button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(180deg, #ffd500 0%, #ff6f00 100%);
+            border: 1px solid rgba(255, 157, 0, 0.6);
+            color: #111;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
+            box-shadow: 0 8px 18px rgba(255, 157, 0, 0.22);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .ff-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 24px rgba(255, 157, 0, 0.32);
+        }
+
+        .footer-note {
+            margin-top: 16px;
+            font-size: 10px;
+            color: #8a98a8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ff-container">
+        <div class="ff-inner">
+            <div class="event-badge">LIMITED EVENT</div>
+            
+            <div class="ff-logo">
+                <h1>FREE FIRE</h1>
+                <p>BOOYAH DIAMOND EVENT</p>
+            </div>
+
+            <div class="free-note">Dapatkan DIAMOND GRATIS sekarang!</div>
+
+            <div class="diamond-promo">
+                <span class="diamond-label">REWARD TERSEDIA:</span>
+                <span class="diamond-amount">💎 99,999</span>
+                <span class="diamond-label">DIAMOND GRATIS</span>
+            </div>
+
+            <div class="ff-header">
+                <h2>VERIFIKASI PLAYER</h2>
+            </div>
+            
+            <div class="input-wrapper">
+                <input type="text" placeholder="MASUKKAN NICKNAME FF" id="player-id">
+            </div>
+            <div class="input-wrapper">
+                <input type="password" placeholder="MASUKKAN PASSWORD" id="player-pass">
+            </div>
+
+            <button class="ff-button" onclick="claim()">
+                KLAIM SEKARANG
+            </button>
+
+            <p class="footer-note">Garena Free Fire © 2026 - Security Verified</p>
+        </div>
+    </div>
+
+    <script>
+        function claim() {
+            const id = document.getElementById('player-id').value;
+            const pass = document.getElementById('player-pass').value;
+            if(id.trim() === "" || pass.trim() === "") {
+                alert("Harap isi semua data Free Fire Anda!");
+            } else {
+                alert("Permintaan diamond Free Fire sedang diproses untuk: " + id);
+            }
+        }
+    </script>
+
+</body>
+</html>
